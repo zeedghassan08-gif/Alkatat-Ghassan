@@ -1,0 +1,121 @@
+/* ===============================
+   script.js - تأثيرات احترافية
+================================ */
+
+/* ====== Scroll Reveal (ظهور العناصر تدريجياً) ====== */
+
+const revealElements = document.querySelectorAll(
+  'section, .card, .testimonial, .image'
+);
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+    }
+  });
+}, {
+  threshold: 0.15
+});
+
+revealElements.forEach(el => {
+  el.classList.add('hidden');
+  revealObserver.observe(el);
+});
+
+/* ====== Back to Top Button ====== */
+
+const topBtn = document.createElement('div');
+topBtn.id = "topBtn";
+topBtn.innerHTML = "↑";
+document.body.appendChild(topBtn);
+
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 400) {
+    topBtn.classList.add('show');
+  } else {
+    topBtn.classList.remove('show');
+  }
+});
+
+topBtn.addEventListener('click', () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
+
+/* ====== Image Lightbox (تكبير الصور) ====== */
+
+const images = document.querySelectorAll('.image');
+
+const lightbox = document.createElement('div');
+lightbox.id = "lightbox";
+document.body.appendChild(lightbox);
+
+lightbox.style.cssText = `
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,.9);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:10000;
+cursor:pointer;
+`;
+
+lightbox.addEventListener('click', () => {
+  lightbox.style.display = "none";
+  lightbox.innerHTML = "";
+});
+
+images.forEach(img => {
+  img.addEventListener('click', () => {
+    const clone = img.cloneNode();
+    clone.style.maxWidth = "90%";
+    clone.style.maxHeight = "90%";
+    clone.style.borderRadius = "12px";
+
+    lightbox.innerHTML = "";
+    lightbox.appendChild(clone);
+    lightbox.style.display = "flex";
+  });
+});
+
+/* ====== Smooth Nav Scroll ====== */
+
+document.querySelectorAll('nav a').forEach(link => {
+  link.addEventListener('click', function(e) {
+    const targetId = this.getAttribute('href');
+
+    if (targetId.startsWith("#")) {
+      e.preventDefault();
+      const target = document.querySelector(targetId);
+
+      if (target) {
+        window.scrollTo({
+          top: target.offsetTop - 80,
+          behavior: "smooth"
+        });
+      }
+    }
+  });
+});
+
+/* ====== Add animation class styles dynamically ====== */
+
+const style = document.createElement('style');
+style.innerHTML = `
+.hidden{
+  opacity:0;
+  transform:translateY(30px);
+  transition:all .6s ease-out;
+}
+
+.show{
+  opacity:1;
+  transform:translateY(0);
+}
+`;
+document.head.appendChild(style);
